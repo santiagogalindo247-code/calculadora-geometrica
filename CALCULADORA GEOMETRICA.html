@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora Geométrica</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; text-align: center; padding: 20px; }
+        .caja { background: white; width: 300px; margin: auto; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+        input, select, button { width: 90%; padding: 8px; margin: 5px 0; }
+        #resultado { font-size: 24px; font-weight: bold; margin-top: 15px; }
+        .oculto { display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>⚠ Calculadora Geométrica | cálculo de áreas y volúmenes. Santiago Galindo Quevedo</h2>
+    
+    <div class="caja">
+        <label>Selecciona la Figura</label>
+        <select id="figura" onchange="mostrarCampos()">
+            <option value="">-- Elige --</option>
+            <option value="cuadrado">1. Cuadrado (Area)</option>
+            <option value="circulo">2. Circulo (Area)</option>
+            <option value="cubo">3. Cubo (Volumen)</option>
+            <option value="esfera">4. Esfera (Volumen)</option>
+            <option value="cilindro">5. Cilindro (Volumen)</option>
+        </select>
+
+        <div id="campos"></div>
+        <button onclick="calcular()">Calcular</button>
+        <div id="resultado"></div>
+    </div>
+
+<script>
+function mostrarCampos() {
+    const fig = document.getElementById('figura').value;
+    let html = '';
+    if(fig === 'cuadrado' || fig === 'cubo') html = 'Lado: <input type="number" id="lado">';
+    if(fig === 'circulo' || fig === 'esfera') html = 'Radio: <input type="number" id="radio">';
+    if(fig === 'cilindro') html = 'Radio: <input type="number" id="radio"><br>Altura: <input type="number" id="altura">';
+    document.getElementById('campos').innerHTML = html;
+    document.getElementById('resultado').innerHTML = '';
+}
+
+function calcular() {
+    const fig = document.getElementById('figura').value;
+    let res = 0;
+
+    if(fig === 'cuadrado'){
+        const lado = parseFloat(document.getElementById('lado').value);
+        res = lado * lado;
+    }
+    if(fig === 'circulo'){
+        const radio = parseFloat(document.getElementById('radio').value);
+        res = Math.PI * radio ** 2;
+    }
+    if(fig === 'cubo'){
+        const lado = parseFloat(document.getElementById('lado').value);
+        res = lado ** 3;
+    }
+    if(fig === 'esfera'){
+        const radio = parseFloat(document.getElementById('radio').value);
+        res = (4/3) * Math.PI * radio ** 3;
+    }
+    if(fig === 'cilindro'){
+        const radio = parseFloat(document.getElementById('radio').value);
+        const altura = parseFloat(document.getElementById('altura').value);
+        res = Math.PI * radio ** 2 * altura;
+    }
+
+    document.getElementById('resultado').innerHTML = `Resultado: ${res.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>
